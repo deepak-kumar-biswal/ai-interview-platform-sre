@@ -1,0 +1,26 @@
+app:
+  name: ai-interview-platform
+  env: dev
+services:
+  gateway:
+    host: 0.0.0.0
+    port: 8080
+  assessment:
+    host: 0.0.0.0
+    port: 8081
+  realtime:
+    host: 0.0.0.0
+    port: 8082
+datastores:
+  postgres:
+    host: postgres
+    port: 5432
+    database: aiint
+    user: aiint
+    password: ${POSTGRES_PASSWORD}
+  redis:
+    host: redis
+    port: 6379
+vector:
+  host: vector
+  port: 6333

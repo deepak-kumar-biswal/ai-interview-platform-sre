@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: { include "realtime.fullname" . }
+  labels: {- include "realtime.labels" . | nindent 4 }
+spec:
+  replicas: { .Values.replicaCount }
+  selector:
+    matchLabels: {- include "realtime.selectorLabels" . | nindent 6 }
+  template:
+    metadata:
+      labels: {- include "realtime.selectorLabels" . | nindent 8 }
+      {- if .Values.prometheus.enabled }
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/path: "{ .Values.prometheus.path }"
+        prometheus.io/port: "{ .Values.prometheus.port }"
+      {- end }
+    spec:
+      containers:
+      - name: realtime
+        image: "{ .Values.image.repository }:{ .Values.image.tag }"
+        imagePullPolicy: { .Values.image.pullPolicy }
+        ports:
+          - containerPort: 8082
+        env:
+          - name: LOG_LEVEL
+            value: "{ .Values.env.LOG_LEVEL }"
+        envFrom:
+          - secretRef:
+              name: { .Values.externalSecret.secretName }
+        readinessProbe:
+          httpGet: {{
+            { "path": "/health", "port": 8082 }
+          }}
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        resources: {- toYaml .Values.resources | nindent 10 }

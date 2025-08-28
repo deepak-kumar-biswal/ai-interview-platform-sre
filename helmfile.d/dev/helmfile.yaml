@@ -1,0 +1,41 @@
+repositories:
+  - name: prometheus-community
+    url: https://prometheus-community.github.io/helm-charts
+  - name: qdrant
+    url: https://qdrant.github.io/qdrant-helm
+
+releases:
+  - name: qdrant
+    namespace: aiint
+    chart: qdrant/qdrant
+    values:
+      - replicas: 1
+      - service:
+          type: ClusterIP
+      - persistence:
+          enabled: false
+  - name: gateway
+    namespace: aiint
+    chart: ../charts/gateway
+    values: [ ../charts/gateway/values.yaml ]
+  - name: assessment
+    namespace: aiint
+    chart: ../charts/assessment
+    values: [ ../charts/assessment/values.yaml ]
+  - name: realtime
+    namespace: aiint
+    chart: ../charts/realtime
+    values: [ ../charts/realtime/values.yaml ]
+  - name: agents
+    namespace: aiint
+    chart: ../charts/agents
+    values: [ ../charts/agents/values.yaml ]
+
+  - name: kube-prometheus-stack
+    namespace: monitoring
+    chart: prometheus-community/kube-prometheus-stack
+    values:
+      - grafana:
+          defaultDashboardsTimezone: browser
+          service:
+            type: LoadBalancer

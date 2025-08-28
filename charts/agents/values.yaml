@@ -1,0 +1,32 @@
+image:
+  repository: <ECR_AGENTS_URL>
+  tag: latest
+  pullPolicy: IfNotPresent
+
+replicaCount: 2
+
+service:
+  type: ClusterIP
+  port: 8083
+
+env:
+  AWS_REGION: us-east-1
+  BEDROCK_MODEL: anthropic.claude-3-5-sonnet-20240620-v1:0
+  EMBED_MODEL: amazon.titan-embed-text-v2:0
+  VECTOR_BACKEND: qdrant   # qdrant | opensearch
+  VECTOR_HOST: qdrant      # for qdrant
+  VECTOR_PORT: 6333
+  VECTOR_COLLECTION: aiint-default
+  OPENSEARCH_HOST: ""      # e.g. https://xxxxxxxx.us-east-1.aoss.amazonaws.com
+
+resources:
+  requests:
+    cpu: 300m
+    memory: 512Mi
+  limits:
+    cpu: 1000m
+    memory: 1Gi
+
+prometheus:
+  serviceMonitor:
+    enabled: true

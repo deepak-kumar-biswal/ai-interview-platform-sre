@@ -1,0 +1,5 @@
+- text: "Emphasize secure-by-default, least privilege, and Zero Trust networking."
+- text: "Operational readiness: playbooks, runbooks, and safe deployment practices (rings)."
+- text: "Azure-focused patterns: AKS, Azure Monitor, Log Analytics, Managed Identity."
+- text: "Reliability targets tied to customer SLAs; extensive chaos and failure injection testing."
+- text: "Service ownership ethos: you build it, you run it; shared on-call rotations."

@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "agents.fullname" . }}
+  labels: {{- include "agents.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels: {{- include "agents.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      labels: {{- include "agents.selectorLabels" . | nindent 8 }}
+    spec:
+      containers:
+        - name: agents
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - containerPort: 8083
+          env:
+            - name: AWS_REGION
+              value: "{{ .Values.env.AWS_REGION }}"
+            - name: BEDROCK_MODEL
+              value: "{{ .Values.env.BEDROCK_MODEL }}"
+            - name: EMBED_MODEL
+              value: "{{ .Values.env.EMBED_MODEL }}"
+            - name: VECTOR_BACKEND
+              value: "{{ .Values.env.VECTOR_BACKEND }}"
+            - name: VECTOR_HOST
+              value: "{{ .Values.env.VECTOR_HOST }}"
+            - name: VECTOR_PORT
+              value: "{{ .Values.env.VECTOR_PORT }}"
+            - name: VECTOR_COLLECTION
+              value: "{{ .Values.env.VECTOR_COLLECTION }}"
+            - name: OPENSEARCH_HOST
+              value: "{{ .Values.env.OPENSEARCH_HOST }}"
+          readinessProbe:
+            httpGet:
+              path: /docs
+              port: 8083
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources: {{- toYaml .Values.resources | nindent 12 }}

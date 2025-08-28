@@ -1,0 +1,9 @@
+id: ecom-black-friday-db-throttle
+title: E-commerce Black Friday DB Throttle
+steps:
+  - at: 00:00
+    event: "Traffic spike begins; p95 latency +200%"
+  - at: 05:00
+    event: "DB CPU at 95%; connection pool saturation"
+  - at: 10:00
+    event: "Cart service error rate 8%"

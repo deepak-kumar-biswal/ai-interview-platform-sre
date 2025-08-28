@@ -1,0 +1,27 @@
+image:
+  repository: <ECR_GATEWAY_URL>
+  tag: latest
+  pullPolicy: IfNotPresent
+
+replicaCount: 2
+
+service:
+  type: ClusterIP
+  port: 8080
+
+env:
+  LOG_LEVEL: info
+  AUTH_MODE: alb
+  AGENTS_URL: http://agents.aiint.svc.cluster.local:8083
+
+resources:
+  requests:
+    cpu: 200m
+    memory: 256Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
+prometheus:
+  serviceMonitor:
+    enabled: true

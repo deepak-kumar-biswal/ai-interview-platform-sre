@@ -1,0 +1,27 @@
+# Node
+node_modules
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnp.*
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info
+
+# OS
+.DS_Store
+
+# Env
+.env
+configs/*.env
+venv/
+
+# Build
+dist/
+build/
+
+# Data & models
+ml/models/*
+!.gitkeep

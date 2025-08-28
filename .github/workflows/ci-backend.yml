@@ -1,0 +1,29 @@
+name: CI Backend
+on:
+  push:
+    paths:
+      - 'services/**'
+      - '.github/workflows/ci-backend.yml'
+  pull_request:
+
+jobs:
+  test-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Lint (gateway/assessment)
+        run: |
+          python -m pip install ruff
+          ruff services/gateway services/assessment || true
+      - name: Build docker images
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: false
+          tags: |
+            aiint/gateway:ci
+            aiint/assessment:ci

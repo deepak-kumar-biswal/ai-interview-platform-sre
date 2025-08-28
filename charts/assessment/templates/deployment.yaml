@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: { include "assessment.fullname" . }
+  labels: {- include "assessment.labels" . | nindent 4 }
+spec:
+  replicas: { .Values.replicaCount }
+  selector:
+    matchLabels: {- include "assessment.selectorLabels" . | nindent 6 }
+  template:
+    metadata:
+      labels: {- include "assessment.selectorLabels" . | nindent 8 }
+      {- if .Values.prometheus.enabled }
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/path: "{ .Values.prometheus.path }"
+        prometheus.io/port: "{ .Values.prometheus.port }"
+      {- end }
+    spec:
+      containers:
+      - name: assessment
+        image: "{ .Values.image.repository }:{ .Values.image.tag }"
+        imagePullPolicy: { .Values.image.pullPolicy }
+        ports:
+          - containerPort: 8081
+        env:
+          - name: LOG_LEVEL
+            value: "{ .Values.env.LOG_LEVEL }"
+        envFrom:
+          - secretRef:
+              name: { .Values.externalSecret.secretName }
+        readinessProbe:
+          httpGet: {{
+            { "path": "/health", "port": 8081 }
+          }}
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        resources: {- toYaml .Values.resources | nindent 10 }

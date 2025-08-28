@@ -1,0 +1,46 @@
+image:
+  repository: <ECR_ASSESSMENT_URL>
+  tag: latest
+  pullPolicy: IfNotPresent
+
+replicaCount: 2
+
+service:
+  type: ClusterIP
+  port: 8081
+
+resources:
+  requests:
+    cpu: 200m
+    memory: 256Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
+env:
+  LOG_LEVEL: info
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 6
+  targetCPUUtilizationPercentage: 60
+
+podDisruptionBudget:
+  enabled: true
+  minAvailable: 1
+
+prometheus:
+  enabled: true
+  path: /metrics
+  port: 8081
+
+externalSecret:
+  enabled: true
+  secretName: app-secrets
+  storeName: aws-sm
+  data:
+    - secretKey: POSTGRES_PASSWORD
+      remoteRef:
+        key: aiint/dev/postgres
+        property: password

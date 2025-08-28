@@ -1,0 +1,5 @@
+- text: "Well-Architected pillars: Operational Excellence, Security, Reliability, Performance Efficiency, Cost Optimization, Sustainability."
+- text: "Use managed services by default; multi-AZ is baseline, multi-Region for critical workloads."
+- text: "Incident playbooks use CloudWatch, SSM, EventBridge, and Step Functions for automation."
+- text: "Prefer IAM least privilege; separate accounts by workload and lifecycle; use IaC (Terraform/CDK)."
+- text: "DR patterns: pilot light, warm standby, active-active with Route 53 and Global Accelerator."

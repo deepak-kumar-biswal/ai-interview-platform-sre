@@ -1,0 +1,5 @@
+- text: "Follow Google SRE principles: SLO first, error budgets guide release decisions."
+- text: "Prefer simplicity and toil reduction; automate incident responses where feasible."
+- text: "Design for gradual rollouts and canarying; prioritize observability and blameless postmortems."
+- text: "Capacity planning is continuous; budget headroom to keep p95 latencies within SLO targets."
+- text: "Debugging emphasizes hypothesis-driven experiments and strong logging/metrics/tracing."

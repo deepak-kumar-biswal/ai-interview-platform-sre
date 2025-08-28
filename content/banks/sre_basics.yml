@@ -1,0 +1,6 @@
+- id: sre-001
+  text: "Explain the difference between availability and reliability."
+  difficulty: 1
+- id: sre-002
+  text: "Define SLO/SLI/SLA and give an example."
+  difficulty: 1

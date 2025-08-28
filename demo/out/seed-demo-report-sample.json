@@ -1,0 +1,37 @@
+{
+  "generated_at": "2025-08-28 04:16:31Z",
+  "params": {
+    "role": "SRE",
+    "level": "senior",
+    "namespace": "sre-basics",
+    "company_style": "Google SRE",
+    "top_k": 5,
+    "orchestrator": "langgraph",
+    "base_url": "http://localhost:8080",
+    "dry_run": true
+  },
+  "sessions": [
+    {
+      "user_message": "We need a 5x traffic scale plan while keeping p95 under 200ms.",
+      "question": "How would you design rate limiting for a multi-tenant API?",
+      "rationale": "Tests scaling, isolation, and SRE fundamentals.",
+      "used_context": [
+        {
+          "text": "SLO first; use error budgets to guide release decisions.",
+          "_score": 0.88
+        }
+      ]
+    },
+    {
+      "user_message": "I would shard by tenant and introduce regional failover.",
+      "question": "What consistency model will you choose across regions and why?",
+      "rationale": "Evaluates trade-offs between availability, latency, and data correctness.",
+      "used_context": [
+        {
+          "text": "Multi-AZ baseline; multi-Region for critical workloads.",
+          "_score": 0.84
+        }
+      ]
+    }
+  ]
+}

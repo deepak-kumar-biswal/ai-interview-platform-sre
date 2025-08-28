@@ -1,0 +1,32 @@
+<html><head><meta charset='utf-8'><title>Seed Demo Report</title><style>body{font-family:Inter,Arial,sans-serif;margin:24px;color:#111}.hdr{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}h1{margin:0;font-size:20px}.meta{opacity:.7;font-size:12px}.card{border:1px solid #e5e7eb;border-radius:12px;padding:16px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.05)}.q{font-weight:600;margin-bottom:6px}.r{opacity:.85}.ctx{background:#f9fafb;border-radius:8px;padding:8px;margin-top:8px}.pill{display:inline-block;background:#eef2ff;color:#3730a3;padding:2px 8px;border-radius:999px;font-size:12px;margin-right:6px}</style></head><body>
+<div class='hdr'><h1>AI Interview Platform — Seed Demo</h1>
+<div class='meta'>Generated 2025-08-28 04:16:31Z</div></div>
+<div class='card'><div class='q'>Demo Parameters</div><div class='r'>
+<span class='pill'>role: SRE</span>
+<span class='pill'>level: senior</span>
+<span class='pill'>namespace: sre-basics</span>
+<span class='pill'>company_style: Google SRE</span>
+<span class='pill'>top_k: 5</span>
+<span class='pill'>orchestrator: langgraph</span>
+<span class='pill'>base_url: http://localhost:8080</span>
+<span class='pill'>dry_run: True</span>
+</div></div>
+<div class='card'>
+<div class='q'>Turn 1</div>
+<div class='r'><strong>Candidate:</strong> We need a 5x traffic scale plan while keeping p95 under 200ms.</div>
+<div class='r'><strong>Agent Question:</strong> How would you design rate limiting for a multi-tenant API?</div>
+<div class='r'><strong>Rationale:</strong> Tests scaling, isolation, and SRE fundamentals.</div>
+<div class='ctx'><strong>Used Context</strong><ul>
+<li>SLO first; use error budgets to guide release decisions. <span class='meta'>(score=0.88)</span></li>
+</ul></div>
+</div>
+<div class='card'>
+<div class='q'>Turn 2</div>
+<div class='r'><strong>Candidate:</strong> I would shard by tenant and introduce regional failover.</div>
+<div class='r'><strong>Agent Question:</strong> What consistency model will you choose across regions and why?</div>
+<div class='r'><strong>Rationale:</strong> Evaluates trade-offs between availability, latency, and data correctness.</div>
+<div class='ctx'><strong>Used Context</strong><ul>
+<li>Multi-AZ baseline; multi-Region for critical workloads. <span class='meta'>(score=0.84)</span></li>
+</ul></div>
+</div>
+</body></html>

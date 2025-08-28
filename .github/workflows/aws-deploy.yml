@@ -1,0 +1,67 @@
+name: Deploy to AWS (EKS + ECR + Helm)
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_OIDC_ROLE_ARN }}
+          aws-region: us-east-1
+
+      - name: Login to Amazon ECR
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build & Push Gateway
+        uses: docker/build-push-action@v6
+        with:
+          context: ./services/gateway
+          push: true
+          tags: ${{ secrets.ECR_GATEWAY }}:latest
+
+      - name: Build & Push Assessment
+        uses: docker/build-push-action@v6
+        with:
+          context: ./services/assessment
+          push: true
+          tags: ${{ secrets.ECR_ASSESSMENT }}:latest
+
+      - name: Build & Push Realtime
+        uses: docker/build-push-action@v6
+        with:
+          context: ./services/realtime
+          push: true
+          tags: ${{ secrets.ECR_REALTIME }}:latest
+
+      - name: Update kubeconfig
+        run: aws eks update-kubeconfig --name aiint-dev-eks --region us-east-1
+
+      - name: Install tools (kubectl, helm, helmfile)
+        run: |
+          curl -fsSL -o get_helm.sh https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3
+          chmod +x get_helm.sh && ./get_helm.sh
+          curl -fsSL https://github.com/helmfile/helmfile/releases/latest/download/helmfile_Linux_x86_64.tar.gz | sudo tar -xz -C /usr/local/bin helmfile
+
+      - name: Prepare chart values
+        run: |
+          sed -i "s#<ECR_GATEWAY_URL>#${{ secrets.ECR_GATEWAY }}#g" charts/gateway/values.yaml
+          sed -i "s#<ECR_ASSESSMENT_URL>#${{ secrets.ECR_ASSESSMENT }}#g" charts/assessment/values.yaml
+          sed -i "s#<ECR_REALTIME_URL>#${{ secrets.ECR_REALTIME }}#g" charts/realtime/values.yaml
+
+      - name: Create namespace if not exists
+        run: kubectl create ns aiint --dry-run=client -o yaml | kubectl apply -f -
+
+      - name: Deploy services via Helmfile
+        working-directory: helmfile.d/dev
+        run: helmfile apply
